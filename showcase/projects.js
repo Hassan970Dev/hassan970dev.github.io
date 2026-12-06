@@ -1,0 +1,63 @@
+// English and Arabic strings are paired to keep translations beside the evidence.
+const sectionNames = [
+ ['Overview','نظرة عامة'], ['Problem discovery','اكتشاف المشكلة'], ['Requirements & analysis','المتطلبات والتحليل'],
+ ['Solution design','تصميم الحل'], ['Implementation','التنفيذ'], ['Visual showcase','العرض المرئي'],
+ ['Testing & validation','الاختبار والتحقق'], ['Results & impact','النتائج والأثر'], ['Future roadmap','الخطوات المقبلة'], ['Project resources','موارد المشروع']
+];
+const projects = [
+ {
+  id:'wathiqa', title:['Wathiqa | وثيقة','وثيقة | Wathiqa'], category:['Document AI · Software solutions · Workflow automation','ذكاء المستندات · حلول برمجية · أتمتة سير العمل'],
+  status:['Tested prototype','نموذج أولي مختبَر'], description:['From a pharmacy invoice to a searchable PDF archive.','من فاتورة صيدلية إلى أرشيف PDF قابل للبحث.'],
+  problem:['Finding a paper invoice can mean searching through an entire file.','قد يتطلب العثور على فاتورة ورقية تفحّص ملف كامل.'],
+  role:['Workflow analysis, AI integration, mobile capture and prototype testing.','تحليل سير العمل وتكامل الذكاء الاصطناعي وتصميم الالتقاط بالهاتف واختبار النموذج.'],
+  technologies:[['Gemini','Gemini'],['PDF','PDF']], features:[['Field extraction','استخراج الحقول'],['Document retrieval','استرجاع المستندات']],
+  screenshots:[], repositoryUrl:null, demoUrl:null, sample:'sample-invoice.pdf',
+  evidence:['Prototype tests covered four invoice fields, archive search and PDF retrieval. The public walkthrough uses prefilled fictional data.','شملت اختبارات النموذج أربعة حقول في الفاتورة والبحث في الأرشيف واسترجاع ملفات PDF. يستخدم المثال العام بيانات خيالية مُعدّة مسبقاً.'],
+  steps:[
+   [['Capture','التقاط'],['Start with the pharmacy invoice. The mobile capture flow keeps the source available for review.','تبدأ العملية بفاتورة الصيدلية. يتيح مسار الالتقاط بالهاتف مراجعة المستند الأصلي.']],
+   [['AI extraction','استخراج ذكي'],['Gemini reads the supplier, invoice number, issue date and pharmacy name.','يستخرج Gemini اسم المورّد ورقم الفاتورة وتاريخ الإصدار واسم الصيدلية.']],
+   [['Archive','أرشفة'],['Keep the original PDF with the fields that identify it.','يُحفظ ملف PDF الأصلي مع الحقول التي تعرّفه.']],
+   [['Search','بحث'],['Look up the invoice using its indexed information.','يُبحث عن الفاتورة باستخدام بياناتها المفهرسة.']],
+   [['Retrieve','استرجاع'],['Open the matching source document to check its contents.','يُفتح المستند الأصلي المطابق للتحقق من محتواه.']]
+  ],
+  sections:[
+   ['Wathiqa explores a daily task for pharmacy staff: filing supplier invoices so that the original can be found again.','يعالج «وثيقة» مهمة يومية للعاملين في الصيدلية، وهي حفظ فواتير المورّدين وإمكانية الرجوع إلى الأصل.'],
+   ['The challenge continues after capture. A photo preserves the invoice, but staff still need a way to identify the right document later.','يستمر التحدي بعد الالتقاط. تحتفظ الصورة بالفاتورة، ويظل الموظف بحاجة إلى وسيلة للعثور عليها لاحقاً.'],
+   ['The archive needs a searchable identifier, a supplier, a date and a pharmacy name. The original must remain available so a reviewer can check the extracted values.','يحتاج الأرشيف إلى رقم يمكن البحث به واسم المورّد والتاريخ واسم الصيدلية. ويجب أن يبقى الأصل متاحاً لمراجعة القيم المستخرجة.'],
+   ['Separate the lookup fields from the source PDF. The searchable record helps locate a document, while the original supports review.','يفصل التصميم بين حقول البحث وملف PDF الأصلي. يساعد السجل على تحديد موقع الفاتورة ويتيح الأصل مراجعتها.'],
+   ['My work covered the capture and review flow, Gemini integration and prototype testing. The archive supports searching for a record and retrieving its PDF.','شمل عملي تصميم مسار الالتقاط والمراجعة وتكامل Gemini واختبار النموذج. يدعم الأرشيف البحث عن سجل واسترجاع ملفه.'],
+   ['Follow the workflow, then try the public invoice example below. The diagram describes the process and the sample demonstrates retrieval.','استكشف سير العمل ثم جرّب مثال الفاتورة أدناه. يشرح المخطط العملية ويوضح المثال كيفية الاسترجاع.'],
+   null,
+   ['The prototype demonstrated a path from invoice capture to source retrieval. Time savings, field accuracy rates and production-scale performance have not been measured publicly.','أظهر النموذج مساراً من التقاط الفاتورة إلى استرجاع أصلها. لا تتوفر قياسات منشورة لتوفير الوقت أو دقة الحقول أو الأداء على نطاق الإنتاج.'],
+   ['Suggested next tests include blurred photos, missing dates and duplicate invoice numbers. Record field-level corrections before estimating extraction accuracy.','تشمل الاختبارات المقترحة صوراً ضبابية وتواريخ مفقودة وأرقام فواتير مكررة. يُقترح توثيق تصحيحات كل حقل قبل تقدير دقة الاستخراج.'],
+   ['The sample PDF is available below. A project repository, production demo and original interface screenshots are unavailable here.','تتوفر فاتورة PDF التجريبية أدناه. لا تتوفر هنا لقطات أصلية للواجهة أو مستودع للمشروع أو نسخة إنتاجية للتجربة.']
+  ]
+ },
+ {
+  id:'evaluation-studio',title:['AI Agent Evaluation Studio','استوديو تقييم وكلاء الذكاء الاصطناعي'],category:['Generative AI · LLM evaluation · Quality assurance','الذكاء الاصطناعي التوليدي · تقييم النماذج · ضمان الجودة'],
+  status:['Concept design','تصميم مفاهيمي'],description:['A bilingual framework for comparing model responses against the same test case.','إطار ثنائي اللغة لمقارنة إجابات النماذج باستخدام حالة اختبار واحدة.'],
+  problem:['Unstructured reviews make model responses difficult to compare consistently.','يصعب إجراء مقارنة متسقة بين إجابات النماذج عند غياب مراجعة منظّمة.'],
+  role:['Concept development, workflow modeling and evaluation criteria design.','تطوير المفهوم ونمذجة سير العمل وتصميم معايير التقييم.'],
+  technologies:[['LLMs (proposed)','نماذج لغوية (مقترحة)']],features:[['Test design','تصميم الاختبارات'],['Human review','مراجعة بشرية']],
+  screenshots:[], repositoryUrl:null,demoUrl:null,
+  evidence:['The available evidence is a defined rubric and an initial workflow. Model runs, reviewer agreement and scoring reliability have yet to be tested.','يتمثل الدليل المتاح في معايير محددة ومسار عمل أولي. لم تُختبر بعد عمليات تشغيل النماذج أو اتفاق المراجعين أو موثوقية الدرجات.'],
+  steps:[
+   [['Test case','حالة اختبار'],['Specify the task, language and expected response.','تُحدّد المهمة واللغة والإجابة المتوقعة.']],
+   [['Model outputs','إجابات النماذج'],['Collect candidate responses to the same prompt for comparison.','تُجمع الإجابات عن الطلب نفسه للمقارنة.']],
+   [['Score','تقييم'],['Assess each response against the same six criteria. The numeric scale remains open.','تُراجع كل إجابة وفق المعايير الستة ذاتها. لم يُحدّد مقياس رقمي بعد.']],
+   [['Human review','مراجعة بشرية'],['Compare judgments and document where a reviewer disagrees.','تُقارن الأحكام وتُوثّق نقاط اختلاف المراجع.']]
+  ],
+  sections:[
+   ['A system design for reviewers evaluating AI responses in Arabic and English. The current deliverable is the evaluation workflow and its criteria.','تصميم نظام لمراجعي إجابات الذكاء الاصطناعي بالعربية والإنجليزية. المخرج الحالي هو سير التقييم ومعاييره.'],
+   ['When reviewers use different prompts or different standards, a difference in score is hard to interpret.','عندما يستخدم المراجعون طلبات أو معايير مختلفة يصعب تفسير الفروق في الدرجات.'],
+   ['Each comparison needs a shared test case, expected behavior, language and criteria. Reviewers need to see the candidate outputs together.','تحتاج كل مقارنة إلى حالة اختبار مشتركة وسلوك متوقع ولغة ومعايير. ويحتاج المراجع إلى رؤية الإجابات معاً.'],
+   ['The proposed architecture connects a test-case collection to model outputs, an evaluation record and a human review step. Each judgment stays associated with its test case.','يربط التصور المعماري حالات الاختبار بإجابات النماذج ثم بسجل تقييم وخطوة مراجعة بشرية. يرتبط كل حكم بحالة الاختبار الخاصة به.'],
+   ['Work to date covers workflow modeling and product planning. Model integrations, data storage and the scoring interface remain proposed.','يشمل العمل الحالي نمذجة سير العمل وتخطيط المنتج. ما زالت تكاملات النماذج وتخزين البيانات وواجهة التقييم مقترحات.'],
+   ['Explore the proposed sequence. Its rubric covers accuracy, instruction following, logical consistency, relevance, completeness and language clarity.','استكشف التسلسل المقترح. تشمل معاييره الدقة واتباع التعليمات والاتساق المنطقي والصلة بالمطلوب والاكتمال ووضوح اللغة.'],
+   null,
+   ['The design gives reviewers a common vocabulary for comparison. No model benchmark or measured quality improvement is available.','يوفر التصميم مفردات مشتركة للمقارنة بين الإجابات. لا تتوفر نتائج معيارية للنماذج أو قياسات لتحسن الجودة.'],
+   ['Proposed sequence: define bilingual cases, agree on score anchors, prototype side-by-side comparison and pilot the rubric with human reviewers.','التسلسل المقترح هو إعداد حالات ثنائية اللغة ثم تحديد أوصاف الدرجات وبناء نموذج للمقارنة جنباً إلى جنب وتجربة المعايير مع مراجعين.'],
+   ['This case study documents the concept and proposed architecture. A public project repository, running demo and interface screenshots are unavailable.','توثّق هذه الدراسة المفهوم والبنية المقترحة. لا يتوفر مستودع عام للمشروع أو عرض تشغيلي أو لقطات للواجهة.']
+  ]
+ }
+];
