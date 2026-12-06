@@ -32,19 +32,65 @@ let lang='en';let lastFocus=null;const nav=document.getElementById('nav'),menu=d
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',lang==='ar'?'فتح القائمة':'Open navigation')}
 function setLang(next){lang=next;document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';document.title=next==='ar'?'حسن لفتة — ملف الأعمال':'Hassan Lafta — Portfolio';document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=next==='ar'?(ar[el.dataset.t]||initial[el.dataset.t]):initial[el.dataset.t]});document.querySelectorAll('[data-a]').forEach(el=>el.setAttribute('aria-label',next==='ar'?ar[el.dataset.a]:initial[el.dataset.a]));toggle.textContent=next==='ar'?'English':'العربية';toggle.lang=next==='ar'?'en':'ar';toggle.setAttribute('aria-label',next==='ar'?'Switch language to English':'Switch language to Arabic');document.getElementById('close-dialog').setAttribute('aria-label',next==='ar'?'إغلاق دراسة الحالة':'Close case study');document.querySelector('.brand').setAttribute('aria-label',next==='ar'?'حسن لفتة — الصفحة الرئيسية':'Hassan Lafta — Home');document.querySelector('nav').setAttribute('aria-label',next==='ar'?'القائمة الرئيسية':'Main navigation');document.querySelector('.portrait img').alt=next==='ar'?'الصورة الشخصية لحسن لفتة':'Portrait of Hassan Tuoma Lafta';closeMenu()}
 toggle.addEventListener('click',()=>setLang(lang==='en'?'ar':'en'));menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label',lang==='ar'?'إغلاق القائمة':'Close navigation')}});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open)closeMenu()});
-function openCase(key,button){lastFocus=button;const content=cases[key][lang];document.getElementById('dialog-status').textContent=content.status;document.getElementById('dialog-title').textContent=content.title;const body=document.getElementById('dialog-body');body.replaceChildren();for(const [heading,copy] of content.sections){const s=document.createElement('section');s.className='detail';const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=copy;s.append(h,p);body.append(s)}dialog.showModal();document.getElementById('close-dialog').focus()}
+function appendInvoiceExample(body, language) {
+  const arabic = language === 'ar';
+  const section = document.createElement('section');
+  section.className = 'detail sample';
+  const add = (tag, text, parent = section) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.append(element);
+    return element;
+  };
+  add('h3', arabic ? 'جرّب البحث عن فاتورة' : 'Try an invoice lookup');
+  add('p', arabic ? 'توضح هذه الفاتورة الخيالية الحقول المستخدمة في البحث. القيم معدّة مسبقاً لهذا المثال.' : 'This fictional invoice illustrates how the archive works. Its four fields are prefilled for this example.');
+  const fields = [
+    [arabic ? 'المورّد' : 'Supplier', 'Sample Medical Supply'],
+    [arabic ? 'رقم الفاتورة' : 'Invoice number', 'INV-1042'],
+    [arabic ? 'تاريخ الإصدار' : 'Issue date', '2026-03-12'],
+    [arabic ? 'الصيدلية' : 'Pharmacy', 'Demo Pharmacy']
+  ];
+  const list = add('dl', '');
+  for (const [label, value] of fields) {
+    add('dt', label, list);
+    add('dd', value, list).dir = 'ltr';
+  }
+  const label = add('label', arabic ? 'ابحث في الأرشيف التجريبي' : 'Search the sample archive');
+  label.htmlFor = 'invoice-query';
+  const input = add('input', '');
+  input.id = label.htmlFor;
+  input.type = 'search';
+  input.placeholder = arabic ? 'مثال: INV-1042' : 'Try INV-1042';
+  const status = add('p', '');
+  status.setAttribute('role','status');
+  const link = add('a', arabic ? 'افتح الفاتورة الأصلية (PDF)' : 'Open original invoice (PDF)');
+  link.href = 'sample-invoice.pdf';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    const match = fields.some(([,value]) => value.toLowerCase().includes(query));
+    status.textContent = match ? (arabic ? 'فاتورة واحدة · INV-1042' : '1 invoice · INV-1042') : (arabic ? 'لا توجد فاتورة مطابقة.' : 'No matching invoice.');
+    link.hidden = !match;
+  }
+  input.addEventListener('input', search);
+  search();
+  body.append(section);
+}
+function openCase(key,button){lastFocus=button;const content=cases[key][lang];document.getElementById('dialog-status').textContent=content.status;document.getElementById('dialog-title').textContent=content.title;const body=document.getElementById('dialog-body');body.replaceChildren();for(const [heading,copy] of content.sections){const s=document.createElement('section');s.className='detail';const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=copy;s.append(h,p);body.append(s)}if(key==='wathiqa') appendInvoiceExample(body,lang);dialog.showModal();document.getElementById('close-dialog').focus()}
 document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.project,b)));document.getElementById('close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>lastFocus?.focus());
 </script>
 <style>svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}</style>
 <style>
+.sample dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;background:#f4f4ef;padding:14px;border-radius:8px}.sample dd{margin:0;font-weight:600}.sample label{display:block;font-weight:600}.sample input{width:100%;margin:6px 0;padding:10px;border:1px solid #777;border-radius:6px;font:inherit}.sample a{color:var(--accent-dark);text-decoration:underline}.sample p{margin:6px 0}
 .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .contact-links .button{color:#fff;border:1px solid #5c5c5c;background:#242424;text-decoration:none}
 .contact-links .button.primary{color:#111;background:var(--accent);border-color:var(--accent)}
-.goals-card{padding:30px}
+.goals-card{grid-column:span 6;padding:30px}
 .goals-card .widget-copy{max-width:68ch}
 .internship-note{margin-top:18px;padding:14px 16px;border-inline-start:3px solid var(--accent);background:rgba(249,115,22,.07);border-radius:0 10px 10px 0;color:var(--body)}
 .hero .actions .button{text-decoration:none}
-@media(max-width:720px){.contact-links{flex-direction:column}.contact-links .button{width:100%}.goals-card{padding:24px}}
+@media(max-width:720px){.contact-links{flex-direction:column}.contact-links .button{width:100%}.goals-card{grid-column:1/-1;padding:24px}}
 </style>
 <script>
 (function(){
@@ -52,7 +98,7 @@ document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click
     portfolio:'AI internship portfolio / 01',
     identity:'Generative AI & LLMs',
     role:'Generative AI & LLMs Internship Candidate',
-    intro:'Computer Technology Engineering graduate building practical AI-assisted solutions through system analysis, prompt engineering, model integration, and careful validation.',
+    intro:'I built and tested Wathiqa, a prototype that uses Gemini to extract pharmacy invoice details and make the original PDFs searchable. I’m looking for a generative AI internship where I can build on that work.',
     getInTouch:'Application links',
     currentTitle:'Applied AI & learning.',
     contactIndex:'05 / Application',
@@ -65,7 +111,7 @@ document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click
     portfolio:'ملف التقديم للتدريب / 01',
     identity:'الذكاء الاصطناعي التوليدي ونماذج اللغة',
     role:'متقدم لتدريب الذكاء الاصطناعي التوليدي ونماذج اللغة الكبيرة',
-    intro:'خريج هندسة تقنيات الحاسوب أبني حلولاً عملية بمساعدة الذكاء الاصطناعي من خلال تحليل الأنظمة وهندسة الأوامر وتكامل النماذج والتحقق الدقيق.',
+    intro:'بنيتُ واختبرتُ «وثيقة»، وهو نموذج أولي يستخدم Gemini لاستخراج بيانات فواتير الصيدليات وتسهيل العثور على ملفات PDF الأصلية. أبحث عن تدريب في الذكاء الاصطناعي التوليدي لأطوّر هذه الخبرة.',
     getInTouch:'روابط التقديم',
     currentTitle:'الذكاء الاصطناعي التطبيقي والتعلّم.',
     contactIndex:'05 / التقديم',
@@ -96,9 +142,10 @@ document.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click
   );
 
   const contactBox=document.querySelector('.contact-box');
-  contactBox.innerHTML='<strong><svg style="margin-inline-end:7px;color:#F97316"><use href="#i-mail"></use></svg><span data-en="Application links" data-ar="روابط التقديم"></span></strong><small data-en="The resume contains professional contact details." data-ar="تتضمن السيرة الذاتية بيانات التواصل المهنية."></small><div class="contact-links"></div>';
+  contactBox.innerHTML='<strong><svg style="margin-inline-end:7px;color:#F97316"><use href="#i-mail"></use></svg><span data-en="Application links" data-ar="روابط التقديم"></span></strong><small data-en="Get in touch about an AI internship." data-ar="تواصل معي بخصوص فرصة تدريب في الذكاء الاصطناعي."></small><div class="contact-links"></div>';
   contactBox.querySelector('.contact-links').append(
-    makeLink('resume.pdf','button primary','Open resume','فتح السيرة الذاتية'),
+    makeLink('mailto:hassaantouma@gmail.com','button primary','Email Hassan','راسل حسن'),
+    makeLink('resume.pdf','button','Open resume','فتح السيرة الذاتية'),
     makeLink('https://github.com/Hassan970Dev','button','GitHub profile','حساب GitHub',true)
   );
 
