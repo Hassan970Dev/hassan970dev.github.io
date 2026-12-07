@@ -8,15 +8,23 @@ const localized = href => href + (locale === 'ar' ? (href.includes('?') ? '&' : 
 const caseUrl = p => localized('case-study.html?project=' + encodeURIComponent(p.id));
 const homeUrl = () => localized('index.html') + '#work';
 const ids = ['overview','discovery','requirements','design','implementation','visuals','validation','results','roadmap','resources'];
-function preview(p) {
- if(p.id==='gym-management')return `<div class="plate review"><span class="plate-caption">${words('Delivery retrospective','مراجعة التسليم')}</span><div class="compare"><strong>${t(p.steps[0][0])}</strong><div>${p.features.map(f=>'<span>'+t(f)+'</span>').join('')}</div><strong>${t(p.steps[4][0])}</strong></div></div>`;
- const invoice = p.id === 'wathiqa';
- return `<div class="plate ${invoice?'paper':'review'}"><span class="plate-caption">${invoice?words('Invoice archive · workflow detail','أرشيف الفواتير · تفاصيل المسار'):words('Evaluation design · concept diagram','تصميم التقييم · مخطط مفاهيمي')}</span>${invoice?
- `<div class="sheet"><small>${words('Sample invoice','فاتورة تجريبية')}</small><strong dir="ltr">INV–1042</strong><i></i><i></i><i></i></div><span class="index-tab">${words('Indexed fields','حقول مفهرسة')} <b>04</b></span>`:
- `<div class="compare"><strong>${words('Shared test case','حالة اختبار مشتركة')}</strong><div><span>${words('Response A','الإجابة أ')}</span><span>${words('Response B','الإجابة ب')}</span></div><strong>${words('One rubric','معايير موحّدة')}</strong></div>`}</div>`;
+const cardCopy = {
+  'gym-management': { status: ['Client project · 2025','مشروع عميل · 2025'], summary: ['Staff needed to see who had paid. We put payment status in the member list.','كان من الصعب على موظفي النادي معرفة من دفع اشتراكه. عرضنا حالة الدفع في قائمة الأعضاء.'], panel: 'gym' },
+  wathiqa: { status: ['Tested prototype','نموذج أولي مختبَر'], summary: ['Find an archived invoice without losing its leading zeros.','اعثر على الفاتورة المؤرشفة مع الاحتفاظ بالأصفار في بداية رقمها.'], panel: 'invoice' },
+  'evaluation-studio': { status: ['Concept design','تصميم مفاهيمي'], summary: ['Compare two answers against one rubric and explain the choice.','قارن إجابتين بمعايير موحّدة ووضّح سبب الاختيار.'], panel: 'evaluation' }
+};
+const cardArrow = '<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>';
+function cardPreview(panel) {
+  if (panel === 'gym') return `<div class="project-preview project-preview--dark"><p class="preview-label">${words('Reconstructed view · fictional data','إعادة توضيح · بيانات خيالية')}</p><table class="preview-members"><caption>${words('Member list','قائمة الأعضاء')}</caption><tbody><tr><th scope="row">${words('Member A','العضو أ')}</th><td><span class="payment-state payment-state--paid">${words('Paid','مدفوع')}</span></td></tr><tr><th scope="row">${words('Member B','العضو ب')}</th><td><span class="payment-state payment-state--unpaid">${words('Unpaid','غير مدفوع')}</span></td></tr></tbody></table></div>`;
+  if (panel === 'invoice') return `<div class="project-preview project-preview--invoice"><p class="preview-label">${words('Illustrative UI · synthetic data','واجهة توضيحية · بيانات خيالية')}</p><div class="preview-search"><p>${words('Search:','بحث:')} <bdi>00073</bdi></p><p><bdi>00073</bdi> <span>· ${words('One result','نتيجة واحدة')}</span></p></div></div>`;
+  if (panel === 'evaluation') return `<div class="project-preview project-preview--dark"><p class="preview-label">${words('Concept diagram','مخطط مفاهيمي')}</p><ol class="preview-evaluation"><li>${words('Answers A / B','الإجابتان أ / ب')}</li><li>${words('Rubric','معايير التقييم')}</li><li>${words('Reasoned choice','اختيار مبرَّر')}</li></ol></div>`;
+  return '';
 }
-function card(p) {
- return `<article class="exhibit">${preview(p)}<div class="exhibit-copy"><p class="category">${t(p.category)}</p><small class="state">${t(p.status)}</small><h3><a href="${caseUrl(p)}">${t(p.title)}</a></h3><p class="deck">${t(p.description)}</p><dl><dt>${words('Problem','المشكلة')}</dt><dd>${t(p.problem)}</dd><dt>${words('My role','دوري')}</dt><dd>${t(p.role)}</dd></dl><div class="chips">${[...p.technologies,...p.features].map(x=>'<span>'+t(x)+'</span>').join('')}</div><a class="study-link" href="${caseUrl(p)}">${words('View case study','عرض دراسة الحالة')} <span aria-hidden="true">↗</span></a></div></article>`;
+function card(p, i) {
+  const copy = cardCopy[p.id] ?? { status: p.status, summary: p.description };
+  const featured = copy.panel === 'gym';
+  const titleId = 'project-card-' + p.id;
+  return `<article class="project-card${featured ? ' project-card--featured' : ''}" aria-labelledby="${titleId}"><div class="project-card__text"><p class="project-card__status"><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${t(copy.status)}</p><h3 id="${titleId}">${t(p.title)}</h3><p class="project-card__summary">${t(copy.summary)}</p></div>${cardPreview(copy.panel)}<a class="project-card__link" href="${caseUrl(p)}" aria-label="${words('View case study:','عرض دراسة الحالة:')} ${t(p.title)}">${words('View case study','عرض دراسة الحالة')}${cardArrow}</a></article>`;
 }
 function drawGallery() {
  locale = document.documentElement.lang;
