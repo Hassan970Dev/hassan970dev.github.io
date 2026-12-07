@@ -9,6 +9,7 @@ const caseUrl = p => localized('case-study.html?project=' + encodeURIComponent(p
 const homeUrl = () => localized('index.html') + '#work';
 const ids = ['overview','discovery','requirements','design','implementation','visuals','validation','results','roadmap','resources'];
 function preview(p) {
+ if(p.id==='gym-management')return `<div class="plate review"><span class="plate-caption">${words('Delivery retrospective','مراجعة التسليم')}</span><div class="compare"><strong>${t(p.steps[0][0])}</strong><div>${p.features.map(f=>'<span>'+t(f)+'</span>').join('')}</div><strong>${t(p.steps[4][0])}</strong></div></div>`;
  const invoice = p.id === 'wathiqa';
  return `<div class="plate ${invoice?'paper':'review'}"><span class="plate-caption">${invoice?words('Invoice archive · workflow detail','أرشيف الفواتير · تفاصيل المسار'):words('Evaluation design · concept diagram','تصميم التقييم · مخطط مفاهيمي')}</span>${invoice?
  `<div class="sheet"><small>${words('Sample invoice','فاتورة تجريبية')}</small><strong dir="ltr">INV–1042</strong><i></i><i></i><i></i></div><span class="index-tab">${words('Indexed fields','حقول مفهرسة')} <b>04</b></span>`:
@@ -49,10 +50,16 @@ function renderStudy() {
  document.querySelector('.jump').textContent=words('Skip to case study','انتقل إلى دراسة الحالة');
  if(!p){main.innerHTML='<h1>'+words('Project unavailable','المشروع غير متاح')+'</h1>';return}
  document.title=t(p.title)+' | Hassan Lafta';
- const toc = sectionNames.map((s,i)=>`<a href="#${ids[i]}"><small>${String(i+1).padStart(2,'0')}</small> ${t(s)}</a>`).join('');
+ const retrospective = p.id==='gym-management';
+ const chapters = retrospective ? [
+   ['overview',sectionNames[0],t(p.description)],
+   ['discovery',sectionNames[1],t(p.problem)],
+   ['visuals',['Delivery workflow','مسار التسليم'],workflow(p)]
+ ] : sectionNames.map((name,i)=>[ids[i],name,t(i===6?p.evidence:p.sections[i])]);
+ const toc = chapters.map(([id,s],i)=>`<a href="#${id}"><small>${String(i+1).padStart(2,'0')}</small> ${t(s)}</a>`).join('');
  const index=projects.indexOf(p);
  const neighbor=(offset,label)=>`<a href="${caseUrl(projects[(index+offset+projects.length)%projects.length])}"><small>${label}</small>${t(projects[(index+offset+projects.length)%projects.length].title)}</a>`;
- main.innerHTML=`<header class="study-hero"><p class="category">${t(p.category)}</p><span class="state">${t(p.status)}</span><h1>${t(p.title)}</h1><p class="deck">${t(p.description)}</p></header><div class="study-layout"><details class="contents" open><summary>${words('In this case study','محتويات الدراسة')}</summary><nav>${toc}</nav></details><div class="chapters">${sectionNames.map((s,i)=>`<section id="${ids[i]}"><span class="chapter-num">${String(i+1).padStart(2,'0')}</span><h2>${t(s)}</h2><p>${t(i===6?p.evidence:p.sections[i])}</p>${i===0?`<p><b>${words('My role','دوري')}</b> · ${t(p.role)}</p>`:''}${i===1?discovery(p):''}${i===5?workflow(p)+galleryAssets(p):''}${i===9&&p.sample?`<a class="study-link" href="${p.sample}">${words('Open sample invoice (PDF)','افتح الفاتورة التجريبية (PDF)')}</a>`:''}${i===9?[p.repositoryUrl,p.demoUrl].map((url,j)=>url?`<a class="study-link" href="${url}">${j?words('Live demo','العرض التجريبي'):words('Repository','المستودع')}</a>`:'').join(''):''}</section>`).join('')}</div></div><nav class="neighbors">${neighbor(-1,words('Previous project','المشروع السابق'))}<a href="${homeUrl()}">${words('All projects','كل المشاريع')}</a>${neighbor(1,words('Next project','المشروع التالي'))}</nav>`;
+ main.innerHTML=`<header class="study-hero"><p class="category">${t(p.category)}</p><span class="state">${t(p.status)}</span><h1>${t(p.title)}</h1><p class="deck">${t(p.description)}</p></header><div class="study-layout"><details class="contents" open><summary>${words('In this case study','محتويات الدراسة')}</summary><nav>${toc}</nav></details><div class="chapters">${chapters.map(([id,s,copy],i)=>`<section id="${id}"><span class="chapter-num">${String(i+1).padStart(2,'0')}</span><h2>${t(s)}</h2>${retrospective&&id==='visuals'?copy:'<p>'+copy+'</p>'}${i===0?`<p><b>${words('My role','دوري')}</b> · ${t(p.role)}</p>`:''}${i===1&&!retrospective?discovery(p):''}${i===5?workflow(p)+galleryAssets(p):''}${i===9&&p.sample?`<a class="study-link" href="${p.sample}">${words('Open sample invoice (PDF)','افتح الفاتورة التجريبية (PDF)')}</a>`:''}${i===9?[p.repositoryUrl,p.demoUrl].map((url,j)=>url?`<a class="study-link" href="${url}">${j?words('Live demo','العرض التجريبي'):words('Repository','المستودع')}</a>`:'').join(''):''}</section>`).join('')}</div></div><nav class="neighbors">${neighbor(-1,words('Previous project','المشروع السابق'))}<a href="${homeUrl()}">${words('All projects','كل المشاريع')}</a>${neighbor(1,words('Next project','المشروع التالي'))}</nav>`;
  const contents=main.querySelector('.contents');
  if(matchMedia('(max-width:720px)').matches)contents.open=false;
  main.querySelectorAll('[data-step]').forEach((button,i)=>button.onclick=()=>{

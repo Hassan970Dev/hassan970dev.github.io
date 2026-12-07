@@ -6,8 +6,24 @@ const sectionNames = [
 ];
 const projects = [
  {
+  id:'gym-management', title:['Gym Management System','نظام إدارة نادٍ رياضي'],
+  category:['Digital product delivery','تسليم المنتجات الرقمية'], status:['Client Project · Retrospective','مشروع عميل · مراجعة بعد التسليم'],
+  description:['A delivery retrospective covering memberships, attendance and payments.','مراجعة لتسليم نظام يشمل العضويات والحضور والمدفوعات.'],
+  problem:['The client needed to manage memberships, attendance and payments.','احتاج العميل إلى إدارة العضويات والحضور والمدفوعات.'],
+  role:['I gathered requirements, mapped workflows, helped select developers, and followed implementation and testing through delivery.','جمعتُ المتطلبات ورسمتُ مسارات العمل وساعدتُ في اختيار المطوّرين وتابعتُ التنفيذ والاختبار حتى التسليم.'],
+  technologies:[], features:[['Memberships','العضويات'],['Attendance','الحضور'],['Payments','المدفوعات']],
+  screenshots:[], repositoryUrl:null, demoUrl:null,
+  steps:[
+   [['Client need','حاجة العميل'],['Manage three areas of gym operations: memberships, attendance and payments.','إدارة ثلاثة جوانب من عمل النادي: العضويات والحضور والمدفوعات.']],
+   [['Requirements','المتطلبات'],['I gathered the client’s requirements across these three areas.','جمعتُ متطلبات العميل لهذه الجوانب الثلاثة.']],
+   [['Workflow','مسار العمل'],['I mapped the workflows and helped select developers for implementation.','رسمتُ مسارات العمل وساعدتُ في اختيار المطوّرين للتنفيذ.']],
+   [['Testing','الاختبار'],['I followed implementation and testing with the developers.','تابعتُ التنفيذ والاختبار مع المطوّرين.']],
+   [['Delivery','التسليم'],['I stayed involved through delivery of the system.','واصلتُ متابعة المشروع حتى تسليم النظام.']]
+  ]
+ },
+ {
   id:'wathiqa', title:['Wathiqa | وثيقة','وثيقة | Wathiqa'], category:['Document AI · Software solutions · Workflow automation','ذكاء المستندات · حلول برمجية · أتمتة سير العمل'],
-  status:['Tested prototype','نموذج أولي مختبَر'], description:['From a pharmacy invoice to a searchable PDF archive.','من فاتورة صيدلية إلى أرشيف PDF قابل للبحث.'],
+  status:['Tested Prototype','نموذج أولي مختبَر'], description:['From a pharmacy invoice to a searchable PDF archive.','من فاتورة صيدلية إلى أرشيف PDF قابل للبحث.'],
   problem:['Finding a paper invoice can mean searching through an entire file.','قد يتطلب العثور على فاتورة ورقية تفحّص ملف كامل.'],
   role:['Workflow analysis, AI integration, mobile capture and prototype testing.','تحليل سير العمل وتكامل الذكاء الاصطناعي وتصميم الالتقاط بالهاتف واختبار النموذج.'],
   technologies:[['Gemini','Gemini'],['PDF','PDF']], features:[['Field extraction','استخراج الحقول'],['Document retrieval','استرجاع المستندات']],
@@ -23,7 +39,7 @@ const projects = [
   sections:[
    ['Wathiqa explores a daily task for pharmacy staff: filing supplier invoices so that the original can be found again.','يعالج «وثيقة» مهمة يومية للعاملين في الصيدلية، وهي حفظ فواتير المورّدين وإمكانية الرجوع إلى الأصل.'],
    ['The challenge continues after capture. A photo preserves the invoice, but staff still need a way to identify the right document later.','يستمر التحدي بعد الالتقاط. تحتفظ الصورة بالفاتورة، ويظل الموظف بحاجة إلى وسيلة للعثور عليها لاحقاً.'],
-   ['The archive needs a searchable identifier, a supplier, a date and a pharmacy name. The original must remain available so a reviewer can check the extracted values.','يحتاج الأرشيف إلى رقم يمكن البحث به واسم المورّد والتاريخ واسم الصيدلية. ويجب أن يبقى الأصل متاحاً لمراجعة القيم المستخرجة.'],
+   ['The archive needs a searchable identifier, a supplier, a date and a pharmacy name. The original must remain available so a reviewer can check the extracted values. Acceptance criterion: saving invoice ID 00073 must preserve its leading zeros so searching for 00073 retrieves a record displaying 00073, not 73.','يحتاج الأرشيف إلى رقم يمكن البحث به واسم المورّد والتاريخ واسم الصيدلية. ويجب أن يبقى الأصل متاحاً لمراجعة القيم المستخرجة. معيار القبول: عند حفظ الفاتورة بالمعرّف 00073، يجب أن يعيد البحث عن 00073 سجلاً يعرض المعرّف 00073 بأصفاره البادئة دون تحويله إلى 73.'],
    ['Separate the lookup fields from the source PDF. The searchable record helps locate a document, while the original supports review.','يفصل التصميم بين حقول البحث وملف PDF الأصلي. يساعد السجل على تحديد موقع الفاتورة ويتيح الأصل مراجعتها.'],
    ['My work covered the capture and review flow, Gemini integration and prototype testing. The archive supports searching for a record and retrieving its PDF.','شمل عملي تصميم مسار الالتقاط والمراجعة وتكامل Gemini واختبار النموذج. يدعم الأرشيف البحث عن سجل واسترجاع ملفه.'],
    ['Follow the workflow, then try the public invoice example below. The diagram describes the process and the sample demonstrates retrieval.','استكشف سير العمل ثم جرّب مثال الفاتورة أدناه. يشرح المخطط العملية ويوضح المثال كيفية الاسترجاع.'],
@@ -35,7 +51,7 @@ const projects = [
  },
  {
   id:'evaluation-studio',title:['AI Agent Evaluation Studio','استوديو تقييم وكلاء الذكاء الاصطناعي'],category:['Generative AI · LLM evaluation · Quality assurance','الذكاء الاصطناعي التوليدي · تقييم النماذج · ضمان الجودة'],
-  status:['Concept design','تصميم مفاهيمي'],description:['A bilingual framework for comparing model responses against the same test case.','إطار ثنائي اللغة لمقارنة إجابات النماذج باستخدام حالة اختبار واحدة.'],
+  status:['Concept Design','تصميم مفاهيمي'],description:['A bilingual framework for comparing model responses against the same test case.','إطار ثنائي اللغة لمقارنة إجابات النماذج باستخدام حالة اختبار واحدة.'],
   problem:['Unstructured reviews make model responses difficult to compare consistently.','يصعب إجراء مقارنة متسقة بين إجابات النماذج عند غياب مراجعة منظّمة.'],
   role:['Concept development, workflow modeling and evaluation criteria design.','تطوير المفهوم ونمذجة سير العمل وتصميم معايير التقييم.'],
   technologies:[['LLMs (proposed)','نماذج لغوية (مقترحة)']],features:[['Test design','تصميم الاختبارات'],['Human review','مراجعة بشرية']],
