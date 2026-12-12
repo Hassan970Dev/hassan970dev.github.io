@@ -15,7 +15,7 @@ const projects = [
   screenshots:[], repositoryUrl:null, demoUrl:null,
   steps:[
    [['Client need','حاجة العميل'],['Manage three areas of gym operations: memberships, attendance and payments.','إدارة ثلاثة جوانب من عمل النادي: العضويات والحضور والمدفوعات.']],
-   [['Requirements','المتطلبات'],['I gathered the client’s requirements across these three areas.','جمعتُ متطلبات العميل لهذه الجوانب الثلاثة.']],
+   [['Requirements','المتطلبات'],['I documented the need to see payment status in the member list.','وثّقتُ الحاجة إلى إظهار حالة الدفع في قائمة الأعضاء.']],
    [['Workflow','مسار العمل'],['I mapped the workflows and helped select developers for implementation.','رسمتُ مسارات العمل وساعدتُ في اختيار المطوّرين للتنفيذ.']],
    [['Testing','الاختبار'],['I followed implementation and testing with the developers.','تابعتُ التنفيذ والاختبار مع المطوّرين.']],
    [['Delivery','التسليم'],['I stayed involved through delivery of the system.','واصلتُ متابعة المشروع حتى تسليم النظام.']]
@@ -39,14 +39,33 @@ const projects = [
   sections:[
    ['Wathiqa explores a daily task for pharmacy staff: filing supplier invoices so that the original can be found again.','يعالج «وثيقة» مهمة يومية للعاملين في الصيدلية، وهي حفظ فواتير المورّدين وإمكانية الرجوع إلى الأصل.'],
    ['The challenge continues after capture. A photo preserves the invoice, but staff still need a way to identify the right document later.','يستمر التحدي بعد الالتقاط. تحتفظ الصورة بالفاتورة، ويظل الموظف بحاجة إلى وسيلة للعثور عليها لاحقاً.'],
-   ['The archive needs a searchable identifier, a supplier, a date and a pharmacy name. The original must remain available so a reviewer can check the extracted values. Acceptance criterion: saving invoice ID 00073 must preserve its leading zeros so searching for 00073 retrieves a record displaying 00073, not 73.','يحتاج الأرشيف إلى رقم يمكن البحث به واسم المورّد والتاريخ واسم الصيدلية. ويجب أن يبقى الأصل متاحاً لمراجعة القيم المستخرجة. معيار القبول: عند حفظ الفاتورة بالمعرّف 00073، يجب أن يعيد البحث عن 00073 سجلاً يعرض المعرّف 00073 بأصفاره البادئة دون تحويله إلى 73.'],
+   ['The archive needs a searchable identifier, a supplier, a date and a pharmacy name. The original must remain available so a reviewer can check the extracted values. The acceptance criterion is that an invoice saved as 00073 must still display 00073 when retrieved.','يحتاج الأرشيف إلى رقم يمكن البحث به واسم المورّد والتاريخ واسم الصيدلية. ويجب أن يبقى الأصل متاحاً لمراجعة القيم المستخرجة. وفق معيار القبول، عند حفظ الفاتورة بالمعرّف 00073، يجب أن يعيد البحث عن 00073 سجلاً يعرض المعرّف 00073 بأصفاره البادئة دون تحويله إلى 73.'],
    ['Separate the lookup fields from the source PDF. The searchable record helps locate a document, while the original supports review.','يفصل التصميم بين حقول البحث وملف PDF الأصلي. يساعد السجل على تحديد موقع الفاتورة ويتيح الأصل مراجعتها.'],
    ['My work covered the capture and review flow, Gemini integration and prototype testing. The archive supports searching for a record and retrieving its PDF.','شمل عملي تصميم مسار الالتقاط والمراجعة وتكامل Gemini واختبار النموذج. يدعم الأرشيف البحث عن سجل واسترجاع ملفه.'],
    ['Follow the workflow, then try the public invoice example below. The diagram describes the process and the sample demonstrates retrieval.','استكشف سير العمل ثم جرّب مثال الفاتورة أدناه. يشرح المخطط العملية ويوضح المثال كيفية الاسترجاع.'],
    null,
    ['The prototype demonstrated a path from invoice capture to source retrieval. Time savings, field accuracy rates and production-scale performance have not been measured publicly.','أظهر النموذج مساراً من التقاط الفاتورة إلى استرجاع أصلها. لا تتوفر قياسات منشورة لتوفير الوقت أو دقة الحقول أو الأداء على نطاق الإنتاج.'],
    ['Suggested next tests include blurred photos, missing dates and duplicate invoice numbers. Record field-level corrections before estimating extraction accuracy.','تشمل الاختبارات المقترحة صوراً ضبابية وتواريخ مفقودة وأرقام فواتير مكررة. يُقترح توثيق تصحيحات كل حقل قبل تقدير دقة الاستخراج.'],
-   ['The sample PDF is available below. A project repository, production demo and original interface screenshots are unavailable here.','تتوفر فاتورة PDF التجريبية أدناه. لا تتوفر هنا لقطات أصلية للواجهة أو مستودع للمشروع أو نسخة إنتاجية للتجربة.']
+   ['The lookup above lets you open either fictional invoice. You can also download the original INV-1042 example below.','يمكن فتح كلتا الفاتورتين التوضيحيتين من خلال البحث أعلاه، أو تنزيل مثال INV-1042 أدناه.']
+  ]
+ },
+ {
+  id:'afterimage', title:['Afterimage','Afterimage'],
+  category:['Digital service ordering','طلب الخدمات الرقمية'],
+  status:['Local implementation','تنفيذ محلي'],
+  description:['A bilingual journey from comparing creative services to requesting a quote.','مسار باللغتين العربية والإنجليزية يبدأ بمقارنة الخدمات الإبداعية وينتهي بطلب عرض سعر.'],
+  role:['I designed the service journey and built a local Python receiver and private inbox for requests.','صمّمتُ مسار الطلب وطوّرتُ آلية محلية لاستقبال الطلبات بلغة Python وصندوقاً خاصاً لمراجعتها.'],
+  steps:[
+   [['Browse','تصفّح'],['Review creative work to decide which service fits the brief.','يستعرض العميل نماذج الأعمال لاختيار الخدمة المناسبة.']],
+   [['Compare','مقارنة'],['Compare packages before selecting a service.','يقارن العميل الباقات قبل اختيار الخدمة.']],
+   [['Prepare a brief','إعداد الملخص'],['Describe the work needed for a quote.','يوضّح العميل تفاصيل العمل المطلوب لتقدير التكلفة.']],
+   [['Request a quote','طلب عرض سعر'],['The local receiver handles the request for review in a private inbox.','يستقبل النظام المحلي الطلب لمراجعته في صندوق خاص.']]
+  ],
+  chapters:[
+    ['overview',['Service journey','مسار الخدمة'],['A visitor needs to communicate what they want after browsing a service portfolio. I connected package comparison, the project brief and the quote request in a single bilingual flow.','بعد تصفّح الأعمال يحتاج العميل إلى توضيح ما يريده. ربطتُ مقارنة الباقات وكتابة ملخص المشروع وطلب عرض السعر في مسار واحد باللغتين.']],
+    ['visuals',['Request workflow','مسار الطلب'],['Select a step to see how a request moves from browsing to review.','اختر خطوة لمعرفة مسار الطلب من التصفّح إلى المراجعة.']],
+    ['requirements',['What happens if a request fails?','ماذا يحدث إذا تعذّر إرسال الطلب؟'],['I documented validation, duplicate submissions and recovery after a storage failure. For example, if someone submits a brief twice, the review process needs a way to distinguish a retry from a new request.','وثّقتُ التحقق من البيانات والطلبات المكررة والتعافي بعد تعذّر الحفظ. مثلاً، إذا أرسل العميل الملخص مرتين، ينبغي التمييز بين إعادة المحاولة وطلب جديد.']],
+    ['validation',['Verification scope','نطاق التحقق'],['I documented browser test scenarios across five viewport widths. The implementation runs locally. This walkthrough uses no customer submissions.','وثّقتُ سيناريوهات اختبار المتصفح على خمسة عروض للشاشة. يعمل التطبيق محلياً ويعرض هذا الشرح المسار دون استخدام طلبات العملاء.']]
   ]
  },
  {
@@ -56,7 +75,7 @@ const projects = [
   role:['Concept development, workflow modeling and evaluation criteria design.','تطوير المفهوم ونمذجة سير العمل وتصميم معايير التقييم.'],
   technologies:[['LLMs (proposed)','نماذج لغوية (مقترحة)']],features:[['Test design','تصميم الاختبارات'],['Human review','مراجعة بشرية']],
   screenshots:[], repositoryUrl:null,demoUrl:null,
-  evidence:['The available evidence is a defined rubric and an initial workflow. Model runs, reviewer agreement and scoring reliability have yet to be tested.','يتمثل الدليل المتاح في معايير محددة ومسار عمل أولي. لم تُختبر بعد عمليات تشغيل النماذج أو اتفاق المراجعين أو موثوقية الدرجات.'],
+  evidence:['The next validation step is to have reviewers apply the same rubric and compare their judgments. Model runs and scoring reliability remain untested.','يتمثل الدليل المتاح في معايير محددة ومسار عمل أولي. لم تُختبر بعد عمليات تشغيل النماذج أو اتفاق المراجعين أو موثوقية الدرجات.'],
   steps:[
    [['Test case','حالة اختبار'],['Specify the task, language and expected response.','تُحدّد المهمة واللغة والإجابة المتوقعة.']],
    [['Model outputs','إجابات النماذج'],['Collect candidate responses to the same prompt for comparison.','تُجمع الإجابات عن الطلب نفسه للمقارنة.']],
@@ -73,7 +92,7 @@ const projects = [
    null,
    ['The design gives reviewers a common vocabulary for comparison. No model benchmark or measured quality improvement is available.','يوفر التصميم مفردات مشتركة للمقارنة بين الإجابات. لا تتوفر نتائج معيارية للنماذج أو قياسات لتحسن الجودة.'],
    ['Proposed sequence: define bilingual cases, agree on score anchors, prototype side-by-side comparison and pilot the rubric with human reviewers.','التسلسل المقترح هو إعداد حالات ثنائية اللغة ثم تحديد أوصاف الدرجات وبناء نموذج للمقارنة جنباً إلى جنب وتجربة المعايير مع مراجعين.'],
-   ['This case study documents the concept and proposed architecture. A public project repository, running demo and interface screenshots are unavailable.','توثّق هذه الدراسة المفهوم والبنية المقترحة. لا يتوفر مستودع عام للمشروع أو عرض تشغيلي أو لقطات للواجهة.']
+   ['This case study documents the concept and proposed architecture. The interactive sequence above illustrates the design.','توثّق هذه الدراسة المفهوم والبنية المقترحة. يوضح التسلسل التفاعلي أعلاه خطوات التصميم.']
   ]
  }
 ];
