@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7604 >>
+<< /Length 7706 >>
 stream
 BT /F1 28.5 Tf 0.063 0.173 0.314 rg 0 Tc 1 0 0 1 39 792 Tm (Hassan Lafta) Tj ET
 BT /F1 14.5 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 771 Tm (IT Business Analyst  |  Digital Payments & ERP) Tj ET
@@ -66,17 +66,18 @@ BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 347.287 Tm (Led software tes
 BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 332.968 Tm (teams to resolve technical and administrative issues.) Tj ET
 BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 316.168 Tm (\225) Tj ET
 BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 316.168 Tm (Built 20 SQL reports for monitoring and data audits. Trained 20 users on Vienna Advantage ERP.) Tj ET
-BT /F1 11.4 Tf 0.063 0.173 0.314 rg 1.3 Tc 1 0 0 1 39 289.288 Tm (INDEPENDENT PROJECT) Tj ET
-0.729 0.812 0.835 RG 0.6 w 213.115 293.088 m 556 293.088 l S
+BT /F1 11.4 Tf 0.063 0.173 0.314 rg 1.3 Tc 1 0 0 1 39 289.288 Tm (CLIENT PROJECT) Tj ET
+0.729 0.812 0.835 RG 0.6 w 166.077 293.088 m 556 293.088 l S
 BT /F1 11.55 Tf 0.09 0.165 0.259 rg 0 Tc 1 0 0 1 39 270.248 Tm (Wathiqa  |  Pharmacy invoice archive) Tj ET
 BT /F0 9.65 Tf 0.255 0.333 0.404 rg 0 Tc 1 0 0 1 470.704 270.248 Tm (Aug 2025 \226 Present) Tj ET
-BT /F1 10.1 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 254.568 Tm (Tested prototype  \267  Product design and validation) Tj ET
+BT /F1 10.1 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 254.568 Tm (Requirements analysis & solution design  \267  Tested prototype) Tj ET
 BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 237.768 Tm (\225) Tj ET
-BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 237.768 Tm (Designed an Arabic mobile workflow to capture pharmacy invoices, extract four fields with Gemini and) Tj ET
-BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 223.449 Tm (retrieve the original PDF by supplier or invoice number.) Tj ET
+BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 237.768 Tm (Gathered requirements from a pharmacy client. Designed and diagrammed a mobile workflow) Tj ET
+BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 223.449 Tm (for capturing invoices and retrieving the original PDF by supplier or invoice number.) Tj ET
 BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 206.649 Tm (\225) Tj ET
-BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 206.649 Tm (Defined acceptance criteria to preserve leading zeros in invoice numbers. Tested 10 versions against) Tj ET
-BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 192.33 Tm (1,000 invoices and revised extraction rules after reviewing errors.) Tj ET
+BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 206.649 Tm (Tested three solutions and selected the one that best met the client's requirements.) Tj ET
+BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 190.8 Tm (\225) Tj ET
+BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 190.8 Tm (Refined invoice extraction rules across 10 prototype versions using a test set of 1,000 invoices.) Tj ET
 BT /F1 11.4 Tf 0.063 0.173 0.314 rg 1.3 Tc 1 0 0 1 39 165.45 Tm (SKILLS) Tj ET
 0.729 0.812 0.835 RG 0.6 w 98.038 169.25 m 556 169.25 l S
 BT /F1 10.3 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 146.41 Tm (Analysis) Tj ET
@@ -121,15 +122,15 @@ xref
 0000000312 00000 n 
 0000000409 00000 n 
 0000000511 00000 n 
-0000008166 00000 n 
-0000008254 00000 n 
-0000008397 00000 n 
-0000008551 00000 n 
-0000008724 00000 n 
-0000008882 00000 n 
-0000009039 00000 n 
+0000008268 00000 n 
+0000008356 00000 n 
+0000008499 00000 n 
+0000008653 00000 n 
+0000008826 00000 n 
+0000008984 00000 n 
+0000009141 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 7 0 R >>
 startxref
-9227
+9329
 %%EOF

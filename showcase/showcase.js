@@ -10,7 +10,7 @@ const homeUrl = () => localized('index.html') + '#work';
 const ids = ['overview','discovery','requirements','design','implementation','visuals','validation','results','roadmap','resources'];
 const cardCopy = {
   'gym-management': { status: ['Client project · 2025','مشروع عميل · 2025'], summary: ['A 200-member gym needed to see who had paid without opening each record. I mapped the workflows and coordinated delivery in three months.','احتاج نادٍ رياضي يضم 200 عضو إلى معرفة من سدّد الاشتراك دون فتح كل ملف. رسمتُ مسارات العمل ونسّقتُ التسليم خلال ثلاثة أشهر.'], panel: 'gym' },
-  wathiqa: { status: ['Tested prototype · 2026','نموذج أولي مختبَر · 2026'], summary: ['I tested 10 versions of an Arabic invoice archive against 1,000 invoices. Try finding the original PDF by its invoice number.','اختبرتُ عشر نسخ من أرشيف عربي على عيّنة من 1,000 فاتورة. جرّب استرجاع الملف الأصلي برقم الفاتورة.'], panel: 'invoice' },
+  wathiqa: { status: ['Client project · Tested prototype','مشروع لعميل · نموذج أولي مختبَر'], summary: ['A pharmacy needed to retrieve original invoices by supplier or invoice number. I mapped the workflow and tested three solutions against the client’s requirements.','احتاجت صيدلية إلى استرجاع الفواتير الأصلية باسم المورّد أو رقم الفاتورة. رسمتُ مخطط سير العمل واختبرتُ ثلاثة حلول وفق متطلبات العميل.'], panel: 'invoice' },
   afterimage: { status: ['Local implementation · 2026','تنفيذ محلي · 2026'], summary: ['Follow a bilingual quote request from package selection to review.','تتبّع طلب عرض سعر باللغتين من اختيار الباقة إلى مراجعة الطلب.'], panel: 'service' },
   'evaluation-studio': { status: ['Concept design · 2026','تصميم مفاهيمي · 2026'], summary: ['Compare two answers against one rubric and explain the choice.','قارن إجابتين بمعايير موحّدة ووضّح سبب الاختيار.'], panel: 'evaluation' }
 };
@@ -90,6 +90,8 @@ function studyChapters(p) {
  const sections = p.chapters || sectionNames.map((name,i) =>
    [ids[i], name, i === 6 ? p.evidence : p.sections[i]]);
  return sections.map(([id, name, copy]) => {
+   if (p.id === 'wathiqa' && id === 'design') name = ['Solution design and selection','تصميم الحل واختياره'];
+   if (p.id === 'wathiqa' && id === 'visuals') name = ['Workflow diagram and invoice lookup','مخطط سير العمل والبحث عن الفواتير'];
    let html = `<p>${t(copy)}</p>`;
    if (id === 'overview') html += `<p><b>${words('My role','دوري')}</b> · ${t(p.role)}</p>`;
    if (id === 'discovery') html += discovery(p);

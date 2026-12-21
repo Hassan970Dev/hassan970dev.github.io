@@ -6,7 +6,7 @@ I use business and systems analysis to design practical software. These bilingua
 
 ## Case studies
 
-- **[Wathiqa | وثيقة](https://hassan970dev.github.io/case-study.html?project=wathiqa)** — Tested prototype. I integrated Gemini to extract the supplier, invoice number, issue date, and pharmacy name from invoices, then tested archive search and PDF retrieval. The public walkthrough uses a fictional invoice with prefilled fields so you can try the retrieval step.
+- **[Wathiqa | وثيقة](https://hassan970dev.github.io/case-study.html?project=wathiqa)** — Client project, tested prototype. I gathered a pharmacy client’s requirements, designed and diagrammed the invoice workflow, and tested three solutions to choose the best fit. I tested 10 versions against 1,000 invoices. The public example uses fictional records to demonstrate PDF retrieval.
 - **[AI Agent Evaluation Studio](https://hassan970dev.github.io/case-study.html?project=evaluation-studio)** — Concept design. I mapped a bilingual workflow for comparing model responses to the same test case, scoring them against shared criteria, and recording human review. The case study documents the proposed architecture and the questions still to validate.
 
 ## Preview locally
