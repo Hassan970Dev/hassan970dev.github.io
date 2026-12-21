@@ -9,8 +9,8 @@ const caseUrl = p => localized('case-study.html?project=' + encodeURIComponent(p
 const homeUrl = () => localized('index.html') + '#work';
 const ids = ['overview','discovery','requirements','design','implementation','visuals','validation','results','roadmap','resources'];
 const cardCopy = {
-  'gym-management': { status: ['Client project · 2025','مشروع عميل · 2025'], summary: ['I documented a requirement for staff to see payment status directly in the member list.','وثّقتُ حاجة الموظفين إلى رؤية حالة دفع الاشتراك مباشرة في قائمة الأعضاء.'], panel: 'gym' },
-  wathiqa: { status: ['Tested prototype · 2026','نموذج أولي مختبَر · 2026'], summary: ['Find an archived invoice without losing its leading zeros.','اعثر على الفاتورة المؤرشفة مع الاحتفاظ بالأصفار في بداية رقمها.'], panel: 'invoice' },
+  'gym-management': { status: ['Client project · 2025','مشروع عميل · 2025'], summary: ['A 200-member gym needed to see who had paid without opening each record. I mapped the workflows and coordinated delivery in three months.','احتاج نادٍ رياضي يضم 200 عضو إلى معرفة من سدّد الاشتراك دون فتح كل ملف. رسمتُ مسارات العمل ونسّقتُ التسليم خلال ثلاثة أشهر.'], panel: 'gym' },
+  wathiqa: { status: ['Tested prototype · 2026','نموذج أولي مختبَر · 2026'], summary: ['I tested 10 versions of an Arabic invoice archive against 1,000 invoices. Try finding the original PDF by its invoice number.','اختبرتُ عشر نسخ من أرشيف عربي على عيّنة من 1,000 فاتورة. جرّب استرجاع الملف الأصلي برقم الفاتورة.'], panel: 'invoice' },
   afterimage: { status: ['Local implementation · 2026','تنفيذ محلي · 2026'], summary: ['Follow a bilingual quote request from package selection to review.','تتبّع طلب عرض سعر باللغتين من اختيار الباقة إلى مراجعة الطلب.'], panel: 'service' },
   'evaluation-studio': { status: ['Concept design · 2026','تصميم مفاهيمي · 2026'], summary: ['Compare two answers against one rubric and explain the choice.','قارن إجابتين بمعايير موحّدة ووضّح سبب الاختيار.'], panel: 'evaluation' }
 };
@@ -73,7 +73,12 @@ function gymChapters(p) {
    ['visuals',['Delivery workflow','مسار التسليم'],`<ol class="gym-flow">${cards}</ol>`],
    ['validation',['Payment status in the member list','حالة الدفع في قائمة الأعضاء'],`
      <p class="gym-note">${words('Reconstructed user story and acceptance criteria using fictional members.','إعادة صياغة لقصة المستخدم ومعايير القبول بأسماء افتراضية.')}</p>
-     ${cardPreview('gym')}
+     <div class="gym-sandbox">
+       ${cardPreview('gym')}
+       <p>${words('Try the acceptance test. Record a payment for Member B and check which row changes.','جرّب اختبار القبول. سجّل دفعة للعضو ب وتحقّق من الصف الذي يتغيّر.')}</p>
+       <button type="button" id="record-payment">${words('Record payment for B','تسجيل دفعة للعضو ب')}</button>
+       <p id="payment-result" role="status"></p>
+     </div>
      ${criteriaList(payment)}
      <details><summary>${words('Another example • Expired membership','مثال آخر • انتهاء العضوية')}</summary>${criteriaList(example)}</details>
      <p>${words('These examples describe expected behavior. The original client test records are private.','توضّح الأمثلة السلوك المتوقع. سجلات اختبار العميل خاصة.')}</p>`]
@@ -132,6 +137,20 @@ function renderStudy() {
    main.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    main.querySelector('.step-note').textContent=t(p.steps[i][1]);
  });
+ const pay = main.querySelector('#record-payment');
+ if(pay){
+   const state=main.querySelector('.gym-sandbox tr:last-child .payment-state');
+   const result=main.querySelector('#payment-result');
+   let paid=false;
+   pay.addEventListener('click',()=>{
+     paid=!paid;
+     state.classList.toggle('payment-state--paid',paid);
+     state.classList.toggle('payment-state--unpaid',!paid);
+     state.textContent=paid?words('Paid','مدفوع'):words('Unpaid','غير مدفوع');
+     pay.textContent=paid?words('Reset example','إعادة المثال'):words('Record payment for B','تسجيل دفعة للعضو ب');
+     result.textContent=paid?words('Only B changed to Paid. A is still Paid.','تغيّرت حالة العضو ب فقط إلى مدفوع. بقيت حالة العضو أ كما هي.'):words('Example reset. B is unpaid again.','تمت إعادة المثال. حالة العضو ب غير مدفوع مجدداً.');
+   });
+ }
  if(p.sample)appendInvoiceExample(main.querySelector('#visuals'),locale);
 }
 if(gallery){

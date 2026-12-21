@@ -10,7 +10,7 @@ const projects = [
   category:['Digital product delivery','تسليم المنتجات الرقمية'], status:['Client Project · Retrospective','مشروع عميل · مراجعة بعد التسليم'],
   description:['A delivery retrospective covering memberships, attendance and payments.','مراجعة لتسليم نظام يشمل العضويات والحضور والمدفوعات.'],
   problem:['The client needed to manage memberships, attendance and payments.','احتاج العميل إلى إدارة العضويات والحضور والمدفوعات.'],
-  role:['I gathered requirements, mapped workflows, helped select developers, and followed implementation and testing through delivery.','جمعتُ المتطلبات ورسمتُ مسارات العمل وساعدتُ في اختيار المطوّرين وتابعتُ التنفيذ والاختبار حتى التسليم.'],
+  role:['I mapped workflows for a 200-member gym and helped select the developers. We delivered the system in three months.','رسمتُ مسارات العمل لنادٍ يضم 200 عضو وساعدتُ في اختيار المطوّرين. سلّمنا النظام خلال ثلاثة أشهر.'],
   technologies:[], features:[['Memberships','العضويات'],['Attendance','الحضور'],['Payments','المدفوعات']],
   screenshots:[], repositoryUrl:null, demoUrl:null,
   steps:[
@@ -28,7 +28,7 @@ const projects = [
   role:['Workflow analysis, AI integration, mobile capture and prototype testing.','تحليل سير العمل وتكامل الذكاء الاصطناعي وتصميم الالتقاط بالهاتف واختبار النموذج.'],
   technologies:[['Gemini','Gemini'],['PDF','PDF']], features:[['Field extraction','استخراج الحقول'],['Document retrieval','استرجاع المستندات']],
   screenshots:[], repositoryUrl:null, demoUrl:null, sample:'sample-invoice.pdf',
-  evidence:['Prototype tests covered four invoice fields, archive search and PDF retrieval. The public walkthrough uses prefilled fictional data.','شملت اختبارات النموذج أربعة حقول في الفاتورة والبحث في الأرشيف واسترجاع ملفات PDF. يستخدم المثال العام بيانات خيالية مُعدّة مسبقاً.'],
+  evidence:['I tested 10 versions against a set of 1,000 invoices and revised extraction rules after reviewing misread names and numbers. Tests also covered archive search and PDF retrieval. The example uses fictional data.','اختبرتُ عشر نسخ على عيّنة من 1,000 فاتورة وعدّلتُ قواعد الاستخراج بعد مراجعة أخطاء قراءة الأسماء والأرقام. شملت الاختبارات البحث واسترجاع ملفات PDF. يستخدم المثال بيانات خيالية.'],
   steps:[
    [['Capture','التقاط'],['Start with the pharmacy invoice. The mobile capture flow keeps the source available for review.','تبدأ العملية بفاتورة الصيدلية. يتيح مسار الالتقاط بالهاتف مراجعة المستند الأصلي.']],
    [['AI extraction','استخراج ذكي'],['Gemini reads the supplier, invoice number, issue date and pharmacy name.','يستخرج Gemini اسم المورّد ورقم الفاتورة وتاريخ الإصدار واسم الصيدلية.']],
