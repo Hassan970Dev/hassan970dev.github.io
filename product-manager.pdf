@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7393 >>
+<< /Length 7417 >>
 stream
 BT /F1 28.5 Tf 0.063 0.173 0.314 rg 0 Tc 1 0 0 1 39 792 Tm (Hassan Lafta) Tj ET
 BT /F1 14.5 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 771 Tm (Product Manager  |  Digital Products & Payments) Tj ET
@@ -68,7 +68,7 @@ BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 314.142 Tm (investigate inci
 BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 296.817 Tm (\225) Tj ET
 BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 296.817 Tm (Tested card payments on point-of-sale terminals and logged five defects during UAT for system) Tj ET
 BT /F0 11.1 Tf 0.125 0.196 0.278 rg 0 Tc 1 0 0 1 52 282.498 Tm (updates. Tracked fixes through resolution.) Tj ET
-BT /F1 11.55 Tf 0.09 0.165 0.259 rg 0 Tc 1 0 0 1 39 259.398 Tm (ERP) Tj ET
+BT /F1 11.55 Tf 0.09 0.165 0.259 rg 0 Tc 1 0 0 1 39 259.398 Tm (ERP Support & SQL Reporting) Tj ET
 BT /F0 9.65 Tf 0.255 0.333 0.404 rg 0 Tc 1 0 0 1 464.267 259.398 Tm (Jan 2022 \226 Dec 2022) Tj ET
 BT /F1 10.1 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 39 243.228 Tm (AS.Solutions  \267  BI-ERP Program) Tj ET
 BT /F0 10 Tf 0 0.431 0.412 rg 0 Tc 1 0 0 1 40 225.903 Tm (\225) Tj ET
@@ -120,15 +120,15 @@ xref
 0000000312 00000 n 
 0000000409 00000 n 
 0000000511 00000 n 
-0000007955 00000 n 
-0000008039 00000 n 
-0000008182 00000 n 
-0000008336 00000 n 
-0000008509 00000 n 
-0000008667 00000 n 
-0000008824 00000 n 
+0000007979 00000 n 
+0000008063 00000 n 
+0000008206 00000 n 
+0000008360 00000 n 
+0000008533 00000 n 
+0000008691 00000 n 
+0000008848 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 7 0 R >>
 startxref
-9011
+9035
 %%EOF
