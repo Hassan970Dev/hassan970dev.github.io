@@ -1,3 +1,11 @@
+---
+layout: null
+---
+{% assign headshot = site.static_files | where: "path", "/Confident Business Headshot in Charcoal Suit.webp" | first %}
+{% unless headshot %}
+  {% assign headshot = site.static_files | where: "path", "/portrait.webp" | first %}
+{% endunless %}
+{% assign portrait_src = headshot.name | default: "portrait.jpg" | replace: " ", "%20" %}
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -152,7 +160,7 @@ html[lang=ar] :is(.hero .eyebrow,.track b,.project-card h3){letter-spacing:0}
 @media(prefers-reduced-motion:reduce){#project-gallery .project-card{transition:none}}
 </style><meta property="og:title" content="Hassan Lafta | Technical Business Analysis &amp; Product Delivery">
 <meta property="og:description" content="Four case studies covering requirements, workflows, testing and delivery.">
-<meta property="og:image" content="https://hassan970dev.github.io/portrait.jpg">
+<meta property="og:image" content="https://hassan970dev.github.io/{{ portrait_src }}">
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -182,7 +190,7 @@ html[lang=ar] :is(.hero .eyebrow,.track b,.project-card h3){letter-spacing:0}
 <div class="actions"><a class="button primary" href="#work"><span data-ar="عرض المشاريع">View projects</span><svg class="rtl-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="button outline" href="resume.pdf?v=sdlc-20261222"><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-ar="سيرة محلل الأعمال">Business Analyst CV</span></a>
 <a class="button outline" href="product-manager.pdf?v=sdlc-20261222"><svg aria-hidden="true"><use href="#i-doc"/></svg><span data-ar="سيرة مدير المنتج">Product Manager CV</span></a></div></div>
-<figure class="card portrait"><img src="portrait.jpg" alt="Hassan Lafta" width="850" height="1060" fetchpriority="high"></figure>
+<figure class="card portrait"><img src="{{ portrait_src }}" alt="Hassan Lafta" {% if headshot %}width="1254" height="1254" style="object-position:50% 0"{% else %}width="850" height="1060"{% endif %} fetchpriority="high"></figure>
 </section>
 <div class="track">
 <a href="#about"><b>12</b><span data-ar="مصرفاً شملها الدعم">Banks supported</span></a>
